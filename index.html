@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STIs in Arizona — County &amp; Demographic Explorer</title>
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<style>
+.leaflet-pane,.leaflet-tile,.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-tile-container,.leaflet-pane>svg,.leaflet-pane>canvas,.leaflet-zoom-box,.leaflet-image-layer,.leaflet-layer{position:absolute;left:0;top:0}.leaflet-container{overflow:hidden}.leaflet-tile,.leaflet-marker-icon,.leaflet-marker-shadow{-webkit-user-select:none;-moz-user-select:none;user-select:none;-webkit-user-drag:none}.leaflet-tile::selection{background:0 0}.leaflet-safari .leaflet-tile{image-rendering:-webkit-optimize-contrast}.leaflet-safari .leaflet-tile-container{width:1600px;height:1600px;-webkit-transform-origin:0 0}.leaflet-marker-icon,.leaflet-marker-shadow{display:block}.leaflet-container{-webkit-tap-highlight-color:transparent;background:#ddd;outline:0}.leaflet-container a{color:#0078A8}.leaflet-container a.leaflet-active{outline:2px solid orange}.leaflet-zoom-box{border:2px dotted #38f;background:rgba(255,255,255,.5)}.leaflet-container{font-family:Helvetica Neue,Arial,Helvetica,sans-serif;font-size:12px;font-size:.75rem;line-height:1.5}.leaflet-bar{box-shadow:0 1px 5px rgba(0,0,0,.65);border-radius:4px}.leaflet-bar a,.leaflet-bar a:hover,.leaflet-bar a:focus{background-color:#fff;border-bottom:1px solid #ccc;width:26px;height:26px;line-height:26px;display:block;text-align:center;text-decoration:none;color:#000}.leaflet-bar a,.leaflet-control-layers-toggle{background-position:50% 50%;background-repeat:no-repeat;display:block}.leaflet-bar a:hover,.leaflet-bar a:focus{background-color:#f4f4f4}.leaflet-bar a:first-child{border-top-left-radius:4px;border-top-right-radius:4px}.leaflet-bar a:last-child{border-bottom-left-radius:4px;border-bottom-right-radius:4px;border-bottom:none}.leaflet-bar a.leaflet-disabled{cursor:default;background-color:#f4f4f4;color:#bbb}.leaflet-touch .leaflet-bar a{width:30px;height:30px;line-height:30px}.leaflet-touch .leaflet-bar a:first-child{border-top-left-radius:2px;border-top-right-radius:2px}.leaflet-touch .leaflet-bar a:last-child{border-bottom-left-radius:2px;border-bottom-right-radius:2px}.leaflet-control-zoom-in,.leaflet-control-zoom-out{font:bold 18px Lucida Console,Monaco,monospace;text-indent:1px}.leaflet-touch .leaflet-control-zoom-in{font-size:22px}.leaflet-touch .leaflet-control-zoom-out{font-size:20px}.leaflet-control-layers{box-shadow:0 1px 5px rgba(0,0,0,.4);background:#fff;border-radius:5px}.leaflet-touch .leaflet-control-attribution,.leaflet-touch .leaflet-control-layers,.leaflet-touch .leaflet-bar{box-shadow:none}.leaflet-touch .leaflet-control-layers,.leaflet-touch .leaflet-bar{border:2px solid rgba(0,0,0,.2);background-clip:padding-box}.leaflet-popup{position:absolute;text-align:center;margin-bottom:20px}.leaflet-popup-content-wrapper{padding:1px;text-align:left;border-radius:12px}.leaflet-popup-content{margin:13px 24px 13px 20px;line-height:1.3;font-size:13px;min-height:1px}.leaflet-popup-tip-container{width:40px;height:20px;position:absolute;left:50%;margin-left:-20px;overflow:hidden;pointer-events:none}.leaflet-popup-tip{width:17px;height:17px;padding:1px;margin:-10px auto 0;-webkit-transform:rotate(45deg);transform:rotate(45deg)}.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#fff;color:#333;box-shadow:0 3px 14px rgba(0,0,0,.4)}.leaflet-container a.leaflet-popup-close-button{position:absolute;top:0;right:0;border:none;text-align:center;width:24px;height:24px;font:16px/24px Tahoma,Verdana,sans-serif;color:#757575;text-decoration:none;background:0 0}.leaflet-popup-scrolled{overflow:auto}.leaflet-interactive{cursor:pointer}.leaflet-grab{cursor:grab}.leaflet-crosshair,.leaflet-crosshair .leaflet-interactive{cursor:crosshair}.leaflet-popup-pane,.leaflet-control{cursor:auto}.leaflet-dragging .leaflet-grab,.leaflet-dragging .leaflet-grab .leaflet-interactive,.leaflet-dragging .leaflet-marker-draggable{cursor:move;cursor:grabbing}.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-image-layer,.leaflet-pane>svg path,.leaflet-tile-container{pointer-events:none}.leaflet-marker-icon.leaflet-interactive,.leaflet-image-layer.leaflet-interactive,.leaflet-pane>svg path.leaflet-interactive{pointer-events:auto}.leaflet-map-pane canvas{z-index:1}.leaflet-map-pane svg{z-index:2}.leaflet-control{position:relative;z-index:800;pointer-events:auto;float:left;clear:both}.leaflet-top,.leaflet-bottom{position:absolute;z-index:1000;pointer-events:none}.leaflet-top{top:0}.leaflet-right{right:0}.leaflet-bottom{bottom:0}.leaflet-left{left:0}.leaflet-right .leaflet-control{float:right}.leaflet-top .leaflet-control{margin-top:10px}.leaflet-bottom .leaflet-control{margin-bottom:10px}.leaflet-left .leaflet-control{margin-left:10px}.leaflet-right .leaflet-control{margin-right:10px}.leaflet-fade-anim .leaflet-popup{opacity:0;transition:opacity .2s linear}.leaflet-fade-anim .leaflet-map-pane .leaflet-popup{opacity:1}.leaflet-zoom-hide{visibility:hidden}.leaflet-zoom-animated{transform-origin:0 0}.leaflet-zoom-anim .leaflet-zoom-animated{transition:transform .25s cubic-bezier(0,0,.25,1)}.leaflet-zoom-anim .leaflet-tile,.leaflet-pan-anim .leaflet-tile{transition:none}.leaflet-zoom-anim .leaflet-zoom-animated.leaflet-zoom-hide{visibility:hidden}.leaflet-div-icon{background:#fff;border:1px solid #666}.leaflet-tooltip{position:absolute;padding:6px;background-color:#fff;border:1px solid #fff;border-radius:3px;color:#222;white-space:nowrap;user-select:none;pointer-events:none;box-shadow:0 1px 3px rgba(0,0,0,.4)}
+
+/* ═══════════════ APP STYLES ═══════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0f1117;--surface:#1a1d2e;--surface2:#222638;--surface3:#2a2f47;
+  --border:#2e3352;--border2:#3d4466;
+  --text:#e8eaf6;--text2:#9095b8;--text3:#5a6080;
+  --accent:#6c8fff;--accent2:#a78bfa;--accent-glow:rgba(108,143,255,.22);
+  --green:#34d399;--amber:#fbbf24;--pink:#f472b6;
+  --radius:14px;--shadow:0 4px 24px rgba(0,0,0,.45);
+}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  background:var(--bg);color:var(--text);font-size:14px;line-height:1.5;min-height:100vh;
+  background-image:radial-gradient(ellipse at 15% 0%,rgba(108,143,255,.08) 0%,transparent 55%),
+    radial-gradient(ellipse at 85% 100%,rgba(167,139,250,.06) 0%,transparent 55%)}
+h1{font-size:20px;font-weight:700;letter-spacing:-.4px}
+h2{font-size:14px;font-weight:600;letter-spacing:-.1px}
+select{font-size:12px;padding:5px 10px;border-radius:8px;
+  border:1px solid var(--border2);background:var(--surface2);color:var(--text);
+  cursor:pointer;outline:none;transition:border-color .2s}
+select:focus{border-color:var(--accent)}
+/* HEADER */
+.header{background:rgba(26,29,46,.96);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);padding:0 24px;
+  display:flex;align-items:center;height:58px;position:sticky;top:0;z-index:1000;gap:16px}
+.az-badge{background:linear-gradient(135deg,#dc2626,#b91c1c);color:#fff;
+  font-size:11px;font-weight:700;padding:3px 9px;border-radius:7px;
+  letter-spacing:.5px;flex-shrink:0;box-shadow:0 2px 8px rgba(220,38,38,.35)}
+.header-title{flex-shrink:0}
+.header-title h1{font-size:17px}
+.subtitle{font-size:11px;color:var(--text3)}
+.header-pills{display:flex;gap:5px;flex-wrap:wrap;align-items:center;flex:1;justify-content:center}
+.pill{cursor:pointer;padding:5px 13px;border-radius:20px;font-size:11.5px;font-weight:500;
+  border:1.5px solid var(--border2);background:var(--surface2);color:var(--text2);
+  transition:all .18s;white-space:nowrap;user-select:none}
+.pill:hover{border-color:var(--accent);color:var(--accent)}
+.pill.active{background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:#fff;border-color:transparent;box-shadow:0 2px 12px var(--accent-glow)}
+/* MAIN */
+.main{padding:20px 24px;display:grid;grid-template-columns:1fr 1fr;gap:16px;
+  max-width:1600px;margin:0 auto}
+/* CARDS */
+.card{background:var(--surface);border-radius:var(--radius);border:1px solid var(--border);
+  box-shadow:var(--shadow);overflow:hidden;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-1px);box-shadow:0 8px 32px rgba(0,0,0,.5)}
+.card-header{padding:12px 16px 10px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  background:var(--surface2)}
+/* METRIC TOGGLE */
+.metric-toggle{display:flex;gap:3px;background:var(--surface3);border-radius:8px;padding:3px}
+.metric-btn{font-size:11px;padding:3px 10px;border-radius:6px;border:none;
+  background:transparent;color:var(--text2);cursor:pointer;font-weight:500;transition:all .15s}
+.metric-btn.active{background:var(--accent);color:#fff;box-shadow:0 2px 8px var(--accent-glow)}
+/* MINI PILLS */
+.mini-pill-row{display:flex;gap:4px;flex-wrap:wrap;padding:7px 14px;
+  border-bottom:1px solid var(--border);background:rgba(0,0,0,.12)}
+.mini-pill{cursor:pointer;padding:3px 10px;border-radius:12px;font-size:11px;font-weight:500;
+  border:1px solid var(--border2);background:var(--surface2);color:var(--text2);
+  transition:all .15s;white-space:nowrap;user-select:none}
+.mini-pill:hover{border-color:var(--accent);color:var(--accent)}
+.mini-pill.active{background:var(--accent);color:#fff;border-color:transparent;
+  box-shadow:0 1px 8px var(--accent-glow)}
+/* SUMMARY */
+.summary-card{grid-column:1/-1}
+.summary-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;padding:14px 16px}
+.scard{background:var(--surface2);border-radius:10px;border:1px solid var(--border);
+  padding:13px 14px;transition:all .2s;position:relative;overflow:hidden}
+.scard::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:var(--border2);opacity:.6}
+.scard:hover{border-color:var(--border2);transform:translateY(-1px)}
+.scard-label{font-size:10px;font-weight:600;color:var(--text3);text-transform:uppercase;
+  letter-spacing:.6px;margin-bottom:5px}
+.scard-value{font-size:22px;font-weight:700;color:var(--text);letter-spacing:-.5px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scard-sub{font-size:11px;color:var(--text3);margin-top:3px}
+.scard.hl{border-color:var(--accent);background:rgba(108,143,255,.07)}
+.scard.hl::after{background:linear-gradient(90deg,var(--accent),var(--accent2));opacity:1}
+.scard.hl .scard-label{color:var(--accent)}
+.scard.hl .scard-value{color:var(--accent)}
+.hl-badge{display:inline-block;background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:#fff;font-size:9px;font-weight:700;padding:2px 7px;border-radius:8px;
+  margin-top:5px;letter-spacing:.3px;text-transform:uppercase}
+/* MAP */
+.map-card{grid-column:1}
+#map{height:400px;width:100%}
+.leaflet-container{background:#1a1d2e!important}
+.map-footer{padding:9px 15px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  border-top:1px solid var(--border);background:var(--surface2)}
+.legend-gradient{width:110px;height:8px;border-radius:4px;
+  background:linear-gradient(to right,#1e3a5f,#1d4ed8,#2563eb,#f59e0b,#dc2626)}
+/* BAR CHART */
+.chart-card{grid-column:2}
+#barChart{max-height:290px}
+/* RACE CHART */
+.race-card{grid-column:1/-1}
+#raceChart{max-height:250px}
+/* TABLE */
+.table-card{grid-column:1/-1}
+.table-wrapper{overflow-x:auto;max-height:280px;overflow-y:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+thead th{padding:9px 13px;text-align:left;font-size:11px;font-weight:600;color:var(--text2);
+  text-transform:uppercase;letter-spacing:.5px;border-bottom:2px solid var(--border);
+  background:var(--surface2);cursor:pointer;user-select:none;white-space:nowrap;
+  position:sticky;top:0;z-index:2;transition:color .15s}
+thead th:hover{color:var(--accent)}
+thead th.sorted{color:var(--accent)}
+thead th .si{margin-left:3px;opacity:.4;font-size:10px;transition:opacity .15s}
+thead th.sorted .si{opacity:1}
+tbody tr{border-bottom:1px solid var(--border);transition:background .12s}
+tbody tr:last-child{border-bottom:none}
+tbody tr:hover{background:rgba(108,143,255,.06)}
+tbody td{padding:8px 13px;color:var(--text)}
+.county-name{font-weight:600}
+.bar-wrap{position:relative;padding-left:13px}
+.bar-bg-cell{position:absolute;left:0;top:0;height:100%;background:rgba(108,143,255,.1);transition:width .35s}
+.bar-val{position:relative;z-index:1;font-weight:500;font-variant-numeric:tabular-nums}
+/* POPUP */
+.leaflet-popup-content-wrapper{border-radius:12px!important;
+  background:#1a1d2e!important;border:1px solid #3d4466!important;
+  box-shadow:0 8px 32px rgba(0,0,0,.6)!important;color:#e8eaf6!important}
+.leaflet-popup-tip{background:#1a1d2e!important}
+.popup-title{font-size:14px;font-weight:700;margin-bottom:8px;color:#e8eaf6;
+  border-bottom:1px solid #2e3352;padding-bottom:6px}
+.popup-row{display:flex;justify-content:space-between;gap:16px;font-size:12px;padding:3px 0}
+.popup-key{color:#9095b8}.popup-val{font-weight:600;color:#e8eaf6}
+/* SCROLLBAR */
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+/* RESPONSIVE */
+@media(max-width:1000px){
+  .main{grid-template-columns:1fr}
+  .map-card,.chart-card,.race-card,.table-card,.summary-card{grid-column:1}
+  .summary-grid{grid-template-columns:repeat(2,1fr)}
+  .header-pills{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <span class="az-badge">AZ</span>
+  <div class="header-title">
+    <h1>STIs in Arizona</h1>
+    <div class="subtitle">County &amp; Demographic Explorer &mdash; 2023</div>
+  </div>
+  <nav class="header-pills" aria-label="Global STI filter">
+    <span class="pill active" data-sti="Chlamydia">Chlamydia</span>
+    <span class="pill" data-sti="Gonorrhea">Gonorrhea</span>
+    <span class="pill" data-sti="Primary and Secondary Syphilis">P&amp;S Syphilis</span>
+    <span class="pill" data-sti="Early Non-Primary, Non-Secondary Syphilis">Early Syphilis</span>
+    <span class="pill" data-sti="Unknown Duration or Late Syphilis">Late Syphilis</span>
+  </nav>
+</header>
+
+<main class="main">
+
+  <!-- SUMMARY -->
+  <section class="card summary-card">
+    <div class="card-header">
+      <h2>Summary</h2>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <label for="summaryCounty" style="font-size:12px;color:var(--text2)">County</label>
+        <select id="summaryCounty" onchange="updateSummary()"></select>
+        <label for="summarySTI" style="font-size:12px;color:var(--text2);margin-left:4px">STI</label>
+        <select id="summarySTI" onchange="updateSummary()"></select>
+      </div>
+    </div>
+    <div class="summary-grid" id="summaryGrid"></div>
+  </section>
+
+  <!-- MAP -->
+  <section class="card map-card">
+    <div class="card-header">
+      <h2>Cases by county</h2>
+      <div class="metric-toggle">
+        <button class="metric-btn active" id="mapBtnCases" onclick="setMapMetric('cases',this)">Cases</button>
+        <button class="metric-btn" id="mapBtnRate" onclick="setMapMetric('rate',this)">Rate / 100k</button>
+      </div>
+    </div>
+    <div class="mini-pill-row" id="mapStiPills"></div>
+    <div id="map"></div>
+    <div class="map-footer">
+      <span style="font-size:11px;color:var(--text2)">Low</span>
+      <div class="legend-gradient"></div>
+      <span style="font-size:11px;color:var(--text2)">High</span>
+      <span style="font-size:11px;color:var(--text3);margin-left:8px" id="mapMetricLabel">Showing: cases</span>
+    </div>
+  </section>
+
+  <!-- AGE BAR CHART -->
+  <section class="card chart-card">
+    <div class="card-header">
+      <h2>Cases by age group</h2>
+      <div class="metric-toggle">
+        <button class="metric-btn active" onclick="setChartMetric('rates',this)">Rate / 100k</button>
+        <button class="metric-btn" onclick="setChartMetric('cases',this)">Cases</button>
+      </div>
+    </div>
+    <div class="mini-pill-row" id="chartStiPills"></div>
+    <div style="padding:14px 16px 6px"><canvas id="barChart"></canvas></div>
+    <div class="map-footer" style="gap:10px">
+      <label style="font-size:12px;color:var(--text2)">County:</label>
+      <select id="countySelect" onchange="updateBarChart()"></select>
+    </div>
+  </section>
+
+  <!-- RACE CHART -->
+  <section class="card race-card">
+    <div class="card-header">
+      <h2>Race / Ethnicity breakdown</h2>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <div class="metric-toggle">
+          <button class="metric-btn active" onclick="setRaceMetric('cases',this)">Cases</button>
+          <button class="metric-btn" onclick="setRaceMetric('pct',this)">% Share</button>
+        </div>
+        <label style="font-size:12px;color:var(--text2)">County:</label>
+        <select id="raceCountySelect" onchange="updateRaceChart()"></select>
+        <label style="font-size:12px;color:var(--text2)">STI:</label>
+        <select id="raceSTISelect" onchange="updateRaceChart()"></select>
+      </div>
+    </div>
+    <div style="padding:14px 16px 10px"><canvas id="raceChart"></canvas></div>
+  </section>
+
+  <!-- TABLE -->
+  <section class="card table-card">
+    <div class="card-header">
+      <h2>County data table</h2>
+      <span style="font-size:11px;color:var(--text3)">Click any column header to sort</span>
+    </div>
+    <div class="table-wrapper">
+      <table id="dataTable">
+        <thead id="tableHead">
+          <tr>
+            <th data-col="county">County <span class="si">↕</span></th>
+            <th data-col="chlamydia">Chlamydia <span class="si">↕</span></th>
+            <th data-col="gonorrhea">Gonorrhea <span class="si">↕</span></th>
+            <th data-col="ps_syphilis">P&amp;S Syphilis <span class="si">↕</span></th>
+            <th data-col="early_syph">Early Syphilis <span class="si">↕</span></th>
+            <th data-col="late_syph">Late Syphilis <span class="si">↕</span></th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<script>
+const APP_DATA = {"counties": ["Apache County", "Cochise County", "Coconino County", "Gila County", "Graham County", "Greenlee County", "La Paz County", "Maricopa County", "Mohave County", "Navajo County", "Pima County", "Pinal County", "Santa Cruz County", "Yavapai County", "Yuma County"], "indicators": ["Chlamydia", "Gonorrhea", "Primary and Secondary Syphilis", "Early Non-Primary, Non-Secondary Syphilis", "Unknown Duration or Late Syphilis"], "age_groups": ["0-14", "15-19", "20-24", "25-29", "30-34", "35-39", "40-44", "45-54", "55-64", "65+"], "races": ["American Indian/Alaska Native", "Asian", "Black/African American", "Hispanic/Latino", "Multiracial", "Native Hawaiian/Other Pacific Islander", "White"], "fips_map": {"Yuma County": "04027", "Yavapai County": "04025", "Santa Cruz County": "04023", "Pinal County": "04021", "Pima County": "04019", "Navajo County": "04017", "Mohave County": "04015", "Maricopa County": "04013", "La Paz County": "04012", "Greenlee County": "04011", "Graham County": "04009", "Gila County": "04007", "Coconino County": "04005", "Cochise County": "04003", "Apache County": "04001"}, "county_data": {"Chlamydia": {"Apache County": {"cases": 0, "fips": "04001", "by_age_cases": {"0-14": 0, "15-19": 0, "20-24": 0, "25-29": 0, "30-34": 0, "35-39": 0, "40-44": 0, "45-54": 0, "55-64": 0, "65+": 0}, "by_age_rates": {"0-14": null, "15-19": null, "20-24": null, "25-29": null, "30-34": null, "35-39": null, "40-44": null, "45-54": null, "55-64": null, "65+": null}, "by_race_cases": {"American Indian/Alaska Native": 0, "Asian": 0, "Black/African American": 0, "Hispanic/Latino": 0, "Multiracial": 0, "Native Hawaiian/Other Pacific Islander": 0, "White": 0}}, "Cochise County": {"cases": 247, "fips": "04003", "by_age_cases": {"0-14": 0, "15-19": 47, "20-24": 76, "25-29": 42, "30-34": 35, "35-39": 22, "40-44": 13, "45-54": 7, "55-64": 4, "65+": 1}, "by_age_rates": {"0-14": 0.0, "15-19": 582.0, "20-24": 1186.5, "25-29": 590.5, "30-34": 696.7, "35-39": 416.7, "40-44": 105.1, "45-54": 78.3, "55-64": 16.5, "65+": 4.2}, "by_race_cases": {"American Indian/Alaska Native": 0, "Asian": 0, "Black/African American": 26, "Hispanic/Latino": 139, "Multiracial": 1, "Native Hawaiian/Other Pacific Islander": 0, "White": 81}}, "Coconino County": {"cases": 206, "fips": "04005", "by_age_cases": {"0-14": 0, "15-19": 34, "20-24": 114, "25-29": 22, "30-34": 14, "35-39": 10, "40-44": 6, "45-54": 4, "55-64": 1, "65+": 1}, "by_age_rates": {"0-14": 0.0, "15-19": 242.3, "20-24": 695.1, "25-29": 540.6, "30-34": 622.9, "35-39": 66.1, "40-44": 183.8, "45-54": 132.4, "55-64": 11.8, "65+": 1.3}, "by_race_cases": {"American Indian/Alaska Native": 0, "Asian": 2, "Black/African American": 8, "Hispanic/Latino": 80, "Multiracial": 10, "Native Hawaiian/Other Pacific Islander": 0, "White": 106}}, "Gila County": {"cases": 57, "fips": "04007", "by_age_cases": {"0-14": 0, "15-19": 23, "20-24": 15, "25-29": 7, "30-34": 7, "35-39": 2, "40-44": 2, "45-54": 1, "55-64": 0, "65+": 0}, "by_age_rates": {"0-14": 0.0, "15-19": 576.7, "20-24": 338.8, "25-29": 164.7, "30-34": 199.3, "35-39": 27.9, "40-44": 29.2, "45-54": 6.4, "55-64": 0.0, "65+": 0.0}, "by_race_cases": {"American Indian/Alaska Native": 0, "Asian": 0, "Black/African American": 0, "Hispanic/Latino": 28, "Multiracial": 0, "Native Hawaiian/Other Pacific Islander": 0, "White": 29}}, "Graham County": {"cases": 110, "fips": "04009", "by_age_cases": {"0-14": 0, "15-19": 26, "20-24": 30, "25-29": 27, "30-34": 11, "35-39": 7, "40-44": 4, "45-54": 4, "55-64": 1, "65+": 0}, "by_age_rates": {"0-14": 0.0, "15-19": 605.7, "20-24": 887.4, "25-29": 668.5, "30-34": 275.9, "35-39": 222.5, "40-44": 117.9, "45-54": 102.4, "55-64": 44.7, "65+": 0.0}, "by_race_cases": {"American Indian/Alaska Native": 26, "Asian": 0, "Black/African American": 0, "Hispanic/Latino": 41, "Multiracial": 0, "Native Hawaiian/Other Pacific Islander": 0, "White": 43}}, "Greenlee County": {"cases": 18, "fips": "04011", "by_age_cases": {"0-14": 0, "15-19": 4, "20-24": 6, "25-29": 8, "30-34": 0, "35-39": 0, "40-44": 0, "45-54": 0, "55-64": 0, "65+": 0}, "by_age_rates": {"0-14": 0.0, "15-19": 314.7, "20-24": 447.1, "25-29": 568.3, "30-34": 0.0, "35-39": 0.0, "40-44": 0.0, "45-54": 0.0, "55-64": 0.0, "65+": 0.0}, "by_race_cases": {"American Indian/Alaska Native": 0, "Asian": 0, "Black/African American": 0, "Hispanic/Latino": 8, "Multiracial": 0, "Native Hawaiian/Other Pacific Islander": 0, "White": 10}}, "La Paz County": {"cases": 4, "fips": "04012", "by_age_cases": {"0-14": 0, "15-19": 1, "20-24": 1, "25-29": 1, "30-34": 0, "35-39": 1, "40-44": 0, "45-54": 0, "55-64": 0, "65+": 0}, "by_age_rates": {"0-14": 0.0, "15-19": 132.3, "20-24": 147.1, "25-29": 110.6, "30-34": 0.0, "35-39": 125.0, "40-44": 0.0, "45-54": 0.0, "55-64": 0.0, "65+": 0.0}, "by_race_cases": {"American Indian/Alaska Native": 0, "Asian": 0, "Black/African American": 0, "Hispanic/Latino": 0, "Multiracial": 0, "Native Hawaiian/Other Pacific Islander": 0, "White": 4}}, "Maricopa County": {"cases": 18252, "fips": "04013", "by_age_cases": {"0-14": 78, "15-19": 3068, "20-24": 5905, "25-29": 3853, "30-34": 2383, "35-39": 1292, "40-44": 706, "45-54": 679, "55-64": 236, "65+": 52}, "by_age_rates": {"0-14": 12.5, "15-19": 1268.7, "20-24": 2564.5, "25-29": 1663.3, "30-34": 1188.5, "35-39": 673.9, "40-44": 381.3, "45-54": 200.7, "55-64": 62.5, "65+": 12.4}, "by_race_cases": {"American Indian/Alaska Native": 1026, "Asian": 266, "Black/African American": 3269, "Hispanic/Latino": 8532, "Multiracial": 423, "Native Hawaiian/Other Pacific Islander": 80, "White": 4656}}, "Mohave County": {"cases": 120, "fips": "04015", "by_age_cases": {"0-14": 1, "15-19": 14, "20-24": 32, "25-29": 29, "30-34": 20, "35-39": 11, "40-44": 5, "45-54": 5, "55-64": 2, "65+": 1}, "by_age_rates": {"0-14": 2.4, "15-19": 50.5, "20-24": 314.1, "25-29": 528.3, "30-34": 269.6, "35-39": 48.9, "40-44": 13.5, "45-54": 61.9, "55-64": 1.4, "65+": 0.3}, "by_race_cases": {"American Indian/Alaska Native": 0, "Asian": 1, "Black/African American": 4, "Hispanic/Latino": 22, "Multiracial": 5, "Native Hawaiian/Other Pacific Islander": 0, "White": 88}}, "Navajo County": {"cases": 75, "fips": "04017", "by_age_cases": {"0-14": 0, "15-19": 21, "20-24": 29, "25-29": 8, "30-34": 9, "35-39": 6, "40-44": 1, "45-54": 1, "55-64": 0, "65+": 0}, "by_age_rates": {"0-14": 0.0, "15-19": 520.3, "20-24": 793.9, "25-29": 246.8, "30-34": 313.4, "35-39": 67.5, "40-44": 7.5, "45-54": 4.0, "55-64": 0.0, "65+": 0.0}, "by_race_cases": {"American Indian/Alaska Native": 0, "Asian": 0, "Black/African American": 0, "Hispanic/Latino": 25, "Multiracial": 9, "Native Hawaiian/Other Pacific Islander": 0, "White": 41}}, "Pima County": {"cases": 3938, "fips": "04019", "by_age_cases": {"0-14": 17, "15-19": 866, "20-24": 1304, "25-29": 706, "30-34": 481, "35-39": 243, "40-44": 129, "45-54": 110, "55-64": 67, "65+": 15}, "by_age_rates": {"0-14": 10.4, "15-19": 1247.0, "20-24": 1486.6, "25-29": 1508.3, "30-34": 1058.7, "35-39": 525.0, "40-44": 218.3, "45-54": 111.4, "55-64": 53.6, "65+": 17.1}, "by_race_cases": {"American Indian/Alaska Native": 192, "Asian": 39, "Black/African American": 351, "Hispanic/Latino": 2257, "Multiracial": 64, "Native Hawaiian/Other Pacific Islander": 14, "White": 1021}}, "Pinal County": {"cases": 1157, "fips": "04021", "by_age_cases": {"0-14": 5, "15-19": 284, "20-24": 389, "25-29": 231, "30-34": 112, "35-39": 61, "40-44": 40, "45-54": 27, "55-64": 6, "65+": 2}, "by_age_rates": {"0-14": 2.8, "15-19": 1034.5, "20-24": 1449.8, "25-29": 822.7, "30-34": 344.5, "35-39": 242.4, "40-44": 142.4, "45-54": 50.2, "55-64": 4.6, "65+": 0.5}, "by_race_cases": {"American Indian/Alaska Native": 0, "Asian": 6, "Black/African American": 196, "Hispanic/Latino": 613, "Multiracial": 16, "Native Hawaiian/Other Pacific Islander": 0, "White": 326}}, "Santa Cruz County": {"cases": 0, "fips": "04023", "by_age_cases": {"0-14": 0, "15-19": 0, "20-24": 0, "25-29": 0, "30-34": 0, "35-39": 0, "40-44": 0, "45-54": 0, "55-64": 0, "65+": 0}, "by_age_rates": {"0-14": null, "15-19": null, "20-24": null, "25-29": null, "30-34": null, "35-39": null, "40-44": null, "45-54": null, "55-64": null, "65+": null}, "by_race_cases": {"American Indian/Alaska Native": 0, "Asian": 0, "Black/African American": 0, "Hispanic/Latino": 0, "Multiracial": 0, "Native Hawaiian/Other Pacific Islander": 0, "White": 0}}, "Yavapai County": {"cases": 150, "fips": "04025", "by_age_cases": {"0-14": 1, "15-19": 39, "20-24": 44, "25-29": 24, "30-34": 19, "35-39": 8, "40-44": 8, "45-54": 4, "55-64": 3, "65+": 0}, "by_age_rates": {"0-14": 1.0, "15-19": 148.0, "20-24": 669.4, "25-29": 103.7, "30-34": 258.4, "35-39": 34.8, "40-44": 30.8, "45-54": 7.9, "55-64": 54.6, "65+": 0.0}, "by_race_cases": {"American Indian/Alaska Native": 0, "Asian": 0, "Black/African American": 5, "Hispanic/Latino": 57, "Multiracial": 0, "Native Hawaiian/Other Pacific Islander": 0, "White": 88}}, "Yuma County": {"cases": 920, "fips": "04027", "by_age_cases": {"0-14": 3, "15-19": 213, "20-24": 300, "25-29": 189, "30-34": 113, "35-39": 52, "40-44": 20, "45-54": 24, "55-64": 5, "65+": 1}, "by_age_rates": {"0-14": 4.3, "15-19": 1160.6, "20-24": 1583.1, "25-29": 790.8, "30-34": 680.7, "35-39": 656.3, "40-44": 68.5, "45-54": 57.0, "55-64": 9.5, "65+": 1.3}, "by_race_cases": {"American Indian/Alaska Native": 0, "Asian": 7, "Black/African American": 21, "Hispanic/Latino": 763, "Multiracial": 9, "Native Hawaiian/Other Pacific Islander": 0, "White": 120}}}, "Gonorrhea": {"Apache County": {"cases": 114, "fips": "04001", "by_age_cases": {"0-14": 1, "15-19": 17, "20-24": 21, "25-29": 20, "30-34": 16, "35-39": 17, "40-44": 17, "45-54": 5, "55-64": 0, "65+": 0}, "by_age_rates": {"0-14": 2.2, "15-19": 135.6, "20-24": 233.2, "25-29": 287.0, "30-34": 95.6, "35-39": 117.4, "40-44": 199.6, "45-54": 19.2, "55-64": 0.0, "65+": 0.0}, "by_race_cases": {"American Indian/Alaska Native": 108, "Asian": 0, "Black/African American": 0, "Hispanic/Latino": 5, "Multiracial": 0, "Native Hawaiian/Other Pacific Islander": 0, "White": 1}}, "Cochise County": {"cases": 62, "fips": "04003", "by_age_cases": {"0-14": 0, "15-19": 10, "20-24": 14, "25-29": 6, "30-34": 8, "35-39": 8, "40-44": 8, "45-54": 5, "55-64": 1, "65+": 2}, "by_age_rates": {"0-14": 0.0, "15-19": 39.4, "20-24": 182.3, "25-29": 63.2, "30-34": 93.0, "35-39": 68.3, "40-44": 35.2, "45-54": 67.6, "55-64": 3.3, "65+": 21.7}, "by_race_cases": {"American Indian/Alaska Native": 0, "Asian": 0, "Black/African American": 10, "Hispanic/Latino": 35, "Multiracial": 0, "Native Hawaiian/Other Pacific Islander": 0, "White": 17}}, "Coconino County": {"cases": 163, "fips": "04005", "by_age_cases": {"0-14": 2, "15-19": 11, "20-24": 42, "25-29": 28, "30-34": 18, "35-39": 20, "40-44": 18, "45-54": 15, "55-64": 4, "65+": 5}, "by_age_rates": {"0-14": 3.9, "15-19": 83.9, "20-24": 257.6, "25-29": 331.0, "30-34": 90.1, "35-39": 191.1, "40-44": 306.5, "45-54": 65.2, "55-64": 24.1, "65+": 14.3}, "by_race_cases": {"American Indian/Alaska Native": 114, "Asian": 3, "Black/African American": 3, "Hispanic/Latino": 21, "Multiracial": 3, "Native Hawaiian/Other Pacific Islander": 0, "White": 19}}, "Gila County": {"cases": 0, "fips": "04007", "by_age_cases": {"0-14": 0, "15-19": 0, "20-24": 0, "25-29": 0, "30-34": 0, "35-39": 0, "40-44": 0, "45-54": 0, "55-64": 0, "65+": 0}, "by_age_rates": {"0-14": 0.0, "15-19": 0.0, "20-24": 0.0, "25-29": 0.0, "30-34": 0.0, "35-39": 0.0, "40-44": 0.0, "45-54": 0.0, "55-64": 0.0, "65+": 0.0}, "by_race_cases": {"American Indian/Alaska Native": 0, "Asian": 0, "Black/African American": 0, "Hispanic/Latino": 0, "Multiracial": 0, "Native Hawaiian/Other Pacific Islander": 0, "White": 0}}, "Graham County": {"cases": 0, "fips": "04009", "by_age_cases": {"0-14": 0, "15-19": 0, "20-24": 0, "25-29": 0, "30-34": 0, "35-39": 0, "40-44": 0, "45-54": 0, "55-64": 0, "65+": 0}, "by_age_rates": {"0-14": 0.0, "15-19": 0.0, "20-24": 0.0, "25-29": 0.0, "30-34": 0.0, "35-39": 0.0, "40-44": 0.0, "45-54": 0.0, "55-64": 0.0, "65+": 0.0}, "by_race_cases": {"American Indian/Alaska Native": 0, "Asian": 0, "Black/African American": 0, "Hispanic/Latino": 0, "Multiracial": 0, "Native Hawaiian/Other Pacific Islander": 0, "White": 0}}, "Greenlee County": {"cases": 1, "fips": "04011", "by_age_cases": {"0-14": 0, "15-19": 0, "20-24": 0, "25-29": 0, "30-34": 0, "35-39": 0, "40-44": 0, "45-54": 1, "55-64": 0, "65+": 0}, "by_age_rates": {"0-14": 0.0, "15-19": 0.0, "20-24": 0.0, "25-29": 0.0, "30-34": 0.0, "35-39": 0.0, "40-44": 0.0, "45-54": 28.9, "55-64": 0.0, "65+": 0.0}, "by_race_cases": {"American Indian/Alaska Native": 0, "Asian": 0, "Black/African American": 0, "Hispanic/Latino": 1, "Multiracial": 0, "Native Hawaiian/Other Pacific Islander": 0, "White": 0}}, "La Paz County": {"cases": 0, "fips": "04012", "by_age_cases": {"0-14": 0, "15-19": 0, "20-24": 0, "25-29": 0, "30-34": 0, "35-39": 0, "40-44": 0, "45-54": 0, "55-64": 0, "65+": 0}, "by_age_rates": {"0-14": 0.0, "15-19": 0.0, "20-24": 0.0, "25-29": 0.0, "30-34": 0.0, "35-39": 0.0, "40-44": 0.0, "45-54": 0.0, "55-64": 0.0, "65+": 0.0}, "by_race_cases": {"American Indian/Alaska Native": 0, "Asian": 0, "Black/African American": 0, "Hispanic/Latino": 0, "Multiracial": 0, "Native Hawaiian/Other Pacific Islander": 0, "White": 0}}, "Maricopa County": {"cases": 8302, "fips": "04013", "by_age_cases": {"0-14": 19, "15-19": 778, "20-24": 1809, "25-29": 1720, "30-34": 1572, "35-39": 988, "40-44": 601, "45-54": 542, "55-64": 236, "65+": 37}, "by_age_rates": {"0-14": 3.8, "15-19": 332.4, "20-24": 857.9, "25-29": 755.5, "30-34": 699.7, "35-39": 483.6, "40-44": 289.4, "45-54": 162.1, "55-64": 52.6, "65+": 24.5}, "by_race_cases": {"American Indian/Alaska Native": 454, "Asian": 110, "Black/African American": 1882, "Hispanic/Latino": 3277, "Multiracial": 270, "Native Hawaiian/Other Pacific Islander": 24, "White": 2285}}, "Mohave County": {"cases": 2, "fips": "04015", "by_age_cases": {"0-14": 0, "15-19": 0, "20-24": 0, "25-29": 0, "30-34": 1, "35-39": 0, "40-44": 0, "45-54": 1, "55-64": 0, "65+": 0}, "by_age_rates": {"0-14": 0.0, "15-19": 0.0, "20-24": 0.0, "25-29": 0.0, "30-34": 204.9, "35-39": 0.0, "40-44": 0.0, "45-54": 142.4, "55-64": 0.0, "65+": 0.0}, "by_race_cases": {"American Indian/Alaska Native": 0, "Asian": 0, "Black/African American": 2, "Hispanic/Latino": 0, "Multiracial": 0, "Native Hawaiian/Other Pacific Islander": 0, "White": 0}}, "Navajo County": {"cases": 149, "fips": "04017", "by_age_cases": {"0-14": 1, "15-19": 16, "20-24": 22, "25-29": 25, "30-34": 40, "35-39": 29, "40-44": 12, "45-54": 3, "55-64": 0, "65+": 1}, "by_age_rates": {"0-14": 2.0, "15-19": 91.2, "20-24": 168.5, "25-29": 215.4, "30-34": 266.6, "35-39": 241.7, "40-44": 94.7, "45-54": 24.6, "55-64": 0.0, "65+": 3.1}, "by_race_cases": {"American Indian/Alaska Native": 132, "Asian": 0, "Black/African American": 0, "Hispanic/Latino": 8, "Multiracial": 0, "Native Hawaiian/Other Pacific Islander": 0, "White": 9}}, "Pima County": {"cases": 1414, "fips": "04019", "by_age_cases": {"0-14": 2, "15-19": 156, "20-24": 283, "25-29": 286, "30-34": 237, "35-39": 164, "40-44": 116, "45-54": 100, "55-64": 61, "65+": 9}, "by_age_rates": {"0-14": 0.4, "15-19": 318.7, "20-24": 436.1, "25-29": 533.5, "30-34": 522.0, "35-39": 344.1, "40-44": 251.3, "45-54": 88.9, "55-64": 74.5, "65+": 10.3}, "by_race_cases": {"American Indian/Alaska Native": 88, "Asian": 13, "Black/African American": 184, "Hispanic/Latino": 725, "Multiracial": 40, "Native Hawaiian/Other Pacific Islander": 3, "White": 361}}, "Pinal County": {"cases": 466, "fips": "04021", "by_age_cases": {"0-14": 1, "15-19": 80, "20-24": 105, "25-29": 92, "30-34": 58, "35-39": 58, "40-44": 35, "45-54": 18, "55-64": 17, "65+": 2}, "by_age_rates": {"0-14": 0.4, "15-19": 288.6, "20-24": 385.9, "25-29": 287.6, "30-34": 151.8, "35-39": 216.1, "40-44": 119.6, "45-54": 38.3, "55-64": 42.7, "65+": 0.3}, "by_race_cases": {"American Indian/Alaska Native": 52, "Asian": 3, "Black/African American": 74, "Hispanic/Latino": 184, "Multiracial": 7, "Native Hawaiian/Other Pacific Islander": 0, "White": 146}}, "Santa Cruz County": {"cases": 20, "fips": "04023", "by_age_cases": {"0-14": 0, "15-19": 6, "20-24": 8, "25-29": 4, "30-34": 2, "35-39": 0, "40-44": 0, "45-54": 0, "55-64": 0, "65+": 0}, "by_age_rates": {"0-14": 0.0, "15-19": 24.6, "20-24": 143.6, "25-29": 22.4, "30-34": 10.8, "35-39": 0.0, "40-44": 0.0, "45-54": 0.0, "55-64": 0.0, "65+": 0.0}, "by_race_cases": {"American Indian/Alaska Native": 0, "Asian": 0, "Black/African American": 0, "Hispanic/Latino": 18, "Multiracial": 0, "Native Hawaiian/Other Pacific Islander": 0, "White": 2}}, "Yavapai County": {"cases": 35, "fips": "04025", "by_age_cases": {"0-14": 0, "15-19": 2, "20-24": 8, "25-29": 6, "30-34": 6, "35-39": 5, "40-44": 3, "45-54": 4, "55-64": 1, "65+": 0}, "by_age_rates": {"0-14": 0.0, "15-19": 54.1, "20-24": 25.0, "25-29": 11.8, "30-34": 10.4, "35-39": 8.7, "40-44": 5.0, "45-54": 5.6, "55-64": 38.1, "65+": 0.0}, "by_race_cases": {"American Indian/Alaska Native": 1, "Asian": 0, "Black/African American": 1, "Hispanic/Latino": 5, "Multiracial": 0, "Native Hawaiian/Other Pacific Islander": 0, "White": 28}}, "Yuma County": {"cases": 118, "fips": "04027", "by_age_cases": {"0-14": 0, "15-19": 14, "20-24": 29, "25-29": 24, "30-34": 16, "35-39": 19, "40-44": 4, "45-54": 8, "55-64": 4, "65+": 0}, "by_age_rates": {"0-14": 0.0, "15-19": 27.5, "20-24": 56.5, "25-29": 154.6, "30-34": 100.3, "35-39": 286.8, "40-44": 14.2, "45-54": 12.2, "55-64": 8.2, "65+": 0.0}, "by_race_cases": {"American Indian/Alaska Native": 2, "Asian": 0, "Black/African American": 3, "Hispanic/Latino": 80, "Multiracial": 1, "Native Hawaiian/Other Pacific Islander": 0, "White": 32}}}, "Primary and Secondary Syphilis": {"Apache County": {"cases": 73, "fips": "04001", "by_age_cases": {"0-14": 0, "15-19": 7, "20-24": 7, "25-29": 9, "30-34": 16, "35-39": 10, "40-44": 8, "45-54": 9, "55-64": 6, "65+": 1}, "by_age_rates": {"0-14": 0.0, "15-19": 35.2, "20-24": 43.2, "25-29": 95.9, "30-34": 95.6, "35-39": 90.7, "40-44": 59.5, "45-54": 46.7, "55-64": 20.6, "65+": 2.9}, "by_race_cases": {"American Indian/Alaska Native": 70, "Asian": 0, "Black/African American": 0, "Hispanic/Latino": 0, "Multiracial": 0, "Native Hawaiian/Other Pacific Islander": 0, "White": 3}}, "Cochise County": {"cases": 5, "fips": "04003", "by_age_cases": {"0-14": 0, "15-19": 0, "20-24": 0, "25-29": 1, "30-34": 3, "35-39": 0, "40-44": 1, "45-54": 0, "55-64": 0, "65+": 0}, "by_age_rates": {"0-14": 0.0, "15-19": 0.0, "20-24": 0.0, "25-29": 4.8, "30-34": 84.8, "35-39": 0.0, "40-44": 5.0, "45-54": 0.0, "55-64": 0.0, "65+": 0.0}, "by_race_cases": {"American Indian/Alaska Native": 0, "Asian": 0, "Black/African American": 0, "Hispanic/Latino": 3, "Multiracial": 1, "Native Hawaiian/Other Pacific Islander": 0, "White": 1}}, "Coconino County": {"cases": 31, "fips": "04005", "by_age_cases": {"0-14": 1, "15-19": 3, "20-24": 3, "25-29": 7, "30-34": 5, "35-39": 3, "40-44": 5, "45-54": 3, "55-64": 0, "65+": 1}, "by_age_rates": {"0-14": 1.9, "15-19": 13.4, "20-24": 13.1, "25-29": 36.9, "30-34": 28.5, "35-39": 14.9, "40-44": 33.5, "45-54": 11.3, "55-64": 0.0, "65+": 1.0}, "by_race_cases": {"American Indian/Alaska Native": 27, "Asian": 0, "Black/African American": 0, "Hispanic/Latino": 2, "Multiracial": 0, "Native Hawaiian/Other Pacific Islander": 0, "White": 2}}, "Gila County": {"cases": 15, "fips": "04007", "by_age_cases": {"0-14": 0, "15-19": 2, "20-24": 2, "25-29": 2, "30-34": 3, "35-39": 2, "40-44": 2, "45-54": 0, "55-64": 1, "65+": 1}, "by_age_rates": {"0-14": 0.0, "15-19": 34.4, "20-24": 47.1, "25-29": 48.0, "30-34": 48.2, "35-39": 48.2, "40-44": 50.2, "45-54": 0.0, "55-64": 14.9, "65+": 15.2}, "by_race_cases": {"American Indian/Alaska Native": 14, "Asian": 0, "Black/African American": 0, "Hispanic/Latino": 0, "Multiracial": 0, "Native Hawaiian/Other Pacific Islander": 0, "White": 1}}, "Graham County": {"cases": 15, "fips": "04009", "by_age_cases": {"0-14": 0, "15-19": 0, "20-24": 3, "25-29": 3, "30-34": 0, "35-39": 5, "40-44": 1, "45-54": 2, "55-64": 0, "65+": 1}, "by_age_rates": {"0-14": 0.0, "15-19": 0.0, "20-24": 70.1, "25-29": 94.7, "30-34": 0.0, "35-39": 239.7, "40-44": 47.9, "45-54": 42.3, "55-64": 0.0, "65+": 3.7}, "by_race_cases": {"American Indian/Alaska Native": 10, "Asian": 0, "Black/African American": 0, "Hispanic/Latino": 3, "Multiracial": 0, "Native Hawaiian/Other Pacific Islander": 0, "White": 2}}, "Greenlee County": {"cases": 0, "fips": "04011", "by_age_cases": {"0-14": 0, "15-19": 0, "20-24": 0, "25-29": 0, "30-34": 0, "35-39": 0, "40-44": 0, "45-54": 0, "55-64": 0, "65+": 0}, "by_age_rates": {"0-14": 0.0, "15-19": 0.0, "20-24": 0.0, "25-29": 0.0, "30-34": 0.0, "35-39": 0.0, "40-44": 0.0, "45-54": 0.0, "55-64": 0.0, "65+": 0.0}, "by_race_cases": {"American Indian/Alaska Native": 0, "Asian": 0, "Black/African American": 0, "Hispanic/Latino": 0, "Multiracial": 0, "Native Hawaiian/Other Pacific Islander": 0, "White": 0}}, "La Paz County": {"cases": 0, "fips": "04012", "by_age_cases": {"0-14": 0, "15-19": 0, "20-24": 0, "25-29": 0, "30-34": 0, "35-39": 0, "40-44": 0, "45-54": 0, "55-64": 0, "65+": 0}, "by_age_rates": {"0-14": null, "15-19": null, "20-24": null, "25-29": null, "30-34": null, "35-39": null, "40-44": null, "45-54": null, "55-64": null, "65+": null}, "by_race_cases": {"American Indian/Alaska Native": 0, "Asian": 0, "Black/African American": 0, "Hispanic/Latino": 0, "Multiracial": 0, "Native Hawaiian/Other Pacific Islander": 0, "White": 0}}, "Maricopa County": {"cases": 1163, "fips": "04013", "by_age_cases": {"0-14": 1, "15-19": 31, "20-24": 145, "25-29": 200, "30-34": 261, "35-39": 147, "40-44": 122, "45-54": 169, "55-64": 68, "65+": 19}, "by_age_rates": {"0-14": 0.0, "15-19": 8.5, "20-24": 82.5, "25-29": 69.7, "30-34": 87.7, "35-39": 63.9, "40-44": 56.1, "45-54": 44.2, "55-64": 18.0, "65+": 20.7}, "by_race_cases": {"American Indian/Alaska Native": 66, "Asian": 20, "Black/African American": 186, "Hispanic/Latino": 490, "Multiracial": 32, "Native Hawaiian/Other Pacific Islander": 3, "White": 366}}, "Mohave County": {"cases": 23, "fips": "04015", "by_age_cases": {"0-14": 0, "15-19": 1, "20-24": 3, "25-29": 6, "30-34": 5, "35-39": 0, "40-44": 4, "45-54": 3, "55-64": 0, "65+": 1}, "by_age_rates": {"0-14": 0.0, "15-19": 2.2, "20-24": 103.0, "25-29": 21.1, "30-34": 18.0, "35-39": 0.0, "40-44": 15.7, "45-54": 34.2, "55-64": 0.0, "65+": 0.2}, "by_race_cases": {"American Indian/Alaska Native": 1, "Asian": 0, "Black/African American": 1, "Hispanic/Latino": 8, "Multiracial": 0, "Native Hawaiian/Other Pacific Islander": 0, "White": 13}}, "Navajo County": {"cases": 0, "fips": "04017", "by_age_cases": {"0-14": 0, "15-19": 0, "20-24": 0, "25-29": 0, "30-34": 0, "35-39": 0, "40-44": 0, "45-54": 0, "55-64": 0, "65+": 0}, "by_age_rates": {"0-14": null, "15-19": null, "20-24": null, "25-29": null, "30-34": null, "35-39": null, "40-44": null, "45-54": null, "55-64": null, "65+": null}, "by_race_cases": {"American Indian/Alaska Native": 0, "Asian": 0, "Black/African American": 0, "Hispanic/Latino": 0, "Multiracial": 0, "Native Hawaiian/Other Pacific Islander": 0, "White": 0}}, "Pima County": {"cases": 264, "fips": "04019", "by_age_cases": {"0-14": 0, "15-19": 12, "20-24": 41, "25-29": 41, "30-34": 34, "35-39": 30, "40-44": 24, "45-54": 42, "55-64": 30, "65+": 10}, "by_age_rates": {"0-14": 0.0, "15-19": 37.7, "20-24": 50.9, "25-29": 42.8, "30-34": 52.9, "35-39": 50.5, "40-44": 44.8, "45-54": 25.4, "55-64": 31.0, "65+": 12.9}, "by_race_cases": {"American Indian/Alaska Native": 17, "Asian": 1, "Black/African American": 21, "Hispanic/Latino": 131, "Multiracial": 7, "Native Hawaiian/Other Pacific Islander": 0, "White": 87}}, "Pinal County": {"cases": 39, "fips": "04021", "by_age_cases": {"0-14": 0, "15-19": 6, "20-24": 6, "25-29": 6, "30-34": 9, "35-39": 4, "40-44": 4, "45-54": 1, "55-64": 2, "65+": 1}, "by_age_rates": {"0-14": 0.0, "15-19": 12.9, "20-24": 14.2, "25-29": 20.5, "30-34": 19.6, "35-39": 4.6, "40-44": 94.4, "45-54": 0.5, "55-64": 0.8, "65+": 0.2}, "by_race_cases": {"American Indian/Alaska Native": 3, "Asian": 0, "Black/African American": 5, "Hispanic/Latino": 20, "Multiracial": 0, "Native Hawaiian/Other Pacific Islander": 1, "White": 10}}, "Santa Cruz County": {"cases": 0, "fips": "04023", "by_age_cases": {"0-14": 0, "15-19": 0, "20-24": 0, "25-29": 0, "30-34": 0, "35-39": 0, "40-44": 0, "45-54": 0, "55-64": 0, "65+": 0}, "by_age_rates": {"0-14": null, "15-19": null, "20-24": null, "25-29": null, "30-34": null, "35-39": null, "40-44": null, "45-54": null, "55-64": null, "65+": null}, "by_race_cases": {"American Indian/Alaska Native": 0, "Asian": 0, "Black/African American": 0, "Hispanic/Latino": 0, "Multiracial": 0, "Native Hawaiian/Other Pacific Islander": 0, "White": 0}}, "Yavapai County": {"cases": 6, "fips": "04025", "by_age_cases": {"0-14": 0, "15-19": 0, "20-24": 1, "25-29": 2, "30-34": 0, "35-39": 1, "40-44": 0, "45-54": 1, "55-64": 1, "65+": 0}, "by_age_rates": {"0-14": 0.0, "15-19": 0.0, "20-24": 117.1, "25-29": 106.3, "30-34": 0.0, "35-39": 1.7, "40-44": 0.0, "45-54": 0.8, "55-64": 0.4, "65+": 0.0}, "by_race_cases": {"American Indian/Alaska Native": 0, "Asian": 0, "Black/African American": 2, "Hispanic/Latino": 1, "Multiracial": 0, "Native Hawaiian/Other Pacific Islander": 0, "White": 3}}, "Yuma County": {"cases": 27, "fips": "04027", "by_age_cases": {"0-14": 0, "15-19": 3, "20-24": 3, "25-29": 7, "30-34": 7, "35-39": 1, "40-44": 2, "45-54": 3, "55-64": 1, "65+": 0}, "by_age_rates": {"0-14": 0.0, "15-19": 3.6, "20-24": 7.1, "25-29": 13.1, "30-34": 8.9, "35-39": 1.5, "40-44": 3.4, "45-54": 7.1, "55-64": 1.2, "65+": 0.0}, "by_race_cases": {"American Indian/Alaska Native": 0, "Asian": 0, "Black/African American": 0, "Hispanic/Latino": 23, "Multiracial": 0, "Native Hawaiian/Other Pacific Islander": 0, "White": 4}}}, "Early Non-Primary, Non-Secondary Syphilis": {"Apache County": {"cases": 0, "fips": "04001", "by_age_cases": {"0-14": 0, "15-19": 0, "20-24": 0, "25-29": 0, "30-34": 0, "35-39": 0, "40-44": 0, "45-54": 0, "55-64": 0, "65+": 0}, "by_age_rates": {"0-14": null, "15-19": null, "20-24": null, "25-29": null, "30-34": null, "35-39": null, "40-44": null, "45-54": null, "55-64": null, "65+": null}, "by_race_cases": {"American Indian/Alaska Native": 0, "Asian": 0, "Black/African American": 0, "Hispanic/Latino": 0, "Multiracial": 0, "Native Hawaiian/Other Pacific Islander": 0, "White": 0}}, "Cochise County": {"cases": 14, "fips": "04003", "by_age_cases": {"0-14": 0, "15-19": 0, "20-24": 1, "25-29": 2, "30-34": 3, "35-39": 1, "40-44": 0, "45-54": 4, "55-64": 3, "65+": 0}, "by_age_rates": {"0-14": 0.0, "15-19": 0.0, "20-24": 4.6, "25-29": 9.2, "30-34": 42.6, "35-39": 5.0, "40-44": 0.0, "45-54": 10.6, "55-64": 4.2, "65+": 0.0}, "by_race_cases": {"American Indian/Alaska Native": 0, "Asian": 0, "Black/African American": 1, "Hispanic/Latino": 6, "Multiracial": 0, "Native Hawaiian/Other Pacific Islander": 0, "White": 7}}, "Coconino County": {"cases": 34, "fips": "04005", "by_age_cases": {"0-14": 0, "15-19": 2, "20-24": 8, "25-29": 4, "30-34": 6, "35-39": 6, "40-44": 5, "45-54": 1, "55-64": 2, "65+": 0}, "by_age_rates": {"0-14": 0.0, "15-19": 8.9, "20-24": 66.7, "25-29": 18.6, "30-34": 95.8, "35-39": 110.5, "40-44": 130.5, "45-54": 3.8, "55-64": 12.0, "65+": 0.0}, "by_race_cases": {"American Indian/Alaska Native": 25, "Asian": 0, "Black/African American": 0, "Hispanic/Latino": 3, "Multiracial": 5, "Native Hawaiian/Other Pacific Islander": 0, "White": 1}}, "Gila County": {"cases": 8, "fips": "04007", "by_age_cases": {"0-14": 0, "15-19": 1, "20-24": 0, "25-29": 1, "30-34": 3, "35-39": 1, "40-44": 1, "45-54": 1, "55-64": 0, "65+": 0}, "by_age_rates": {"0-14": 0.0, "15-19": 17.2, "20-24": 0.0, "25-29": 24.0, "30-34": 61.9, "35-39": 24.1, "40-44": 25.1, "45-54": 19.3, "55-64": 0.0, "65+": 0.0}, "by_race_cases": {"American Indian/Alaska Native": 7, "Asian": 0, "Black/African American": 0, "Hispanic/Latino": 1, "Multiracial": 0, "Native Hawaiian/Other Pacific Islander": 0, "White": 0}}, "Graham County": {"cases": 0, "fips": "04009", "by_age_cases": {"0-14": 0, "15-19": 0, "20-24": 0, "25-29": 0, "30-34": 0, "35-39": 0, "40-44": 0, "45-54": 0, "55-64": 0, "65+": 0}, "by_age_rates": {"0-14": null, "15-19": null, "20-24": null, "25-29": null, "30-34": null, "35-39": null, "40-44": null, "45-54": null, "55-64": null, "65+": null}, "by_race_cases": {"American Indian/Alaska Native": 0, "Asian": 0, "Black/African American": 0, "Hispanic/Latino": 0, "Multiracial": 0, "Native Hawaiian/Other Pacific Islander": 0, "White": 0}}, "Greenlee County": {"cases": 0, "fips": "04011", "by_age_cases": {"0-14": 0, "15-19": 0, "20-24": 0, "25-29": 0, "30-34": 0, "35-39": 0, "40-44": 0, "45-54": 0, "55-64": 0, "65+": 0}, "by_age_rates": {"0-14": 0.0, "15-19": 0.0, "20-24": 0.0, "25-29": 0.0, "30-34": 0.0, "35-39": 0.0, "40-44": 0.0, "45-54": 0.0, "55-64": 0.0, "65+": 0.0}, "by_race_cases": {"American Indian/Alaska Native": 0, "Asian": 0, "Black/African American": 0, "Hispanic/Latino": 0, "Multiracial": 0, "Native Hawaiian/Other Pacific Islander": 0, "White": 0}}, "La Paz County": {"cases": 4, "fips": "04012", "by_age_cases": {"0-14": 0, "15-19": 0, "20-24": 0, "25-29": 1, "30-34": 0, "35-39": 2, "40-44": 0, "45-54": 0, "55-64": 1, "65+": 0}, "by_age_rates": {"0-14": 0.0, "15-19": 0.0, "20-24": 0.0, "25-29": 108.2, "30-34": 0.0, "35-39": 255.1, "40-44": 0.0, "45-54": 0.0, "55-64": 34.3, "65+": 0.0}, "by_race_cases": {"American Indian/Alaska Native": 3, "Asian": 0, "Black/African American": 0, "Hispanic/Latino": 1, "Multiracial": 0, "Native Hawaiian/Other Pacific Islander": 0, "White": 0}}, "Maricopa County": {"cases": 1171, "fips": "04013", "by_age_cases": {"0-14": 0, "15-19": 22, "20-24": 143, "25-29": 202, "30-34": 290, "35-39": 176, "40-44": 109, "45-54": 127, "55-64": 87, "65+": 15}, "by_age_rates": {"0-14": 0.0, "15-19": 11.7, "20-24": 100.9, "25-29": 78.3, "30-34": 165.3, "35-39": 72.2, "40-44": 75.5, "45-54": 32.8, "55-64": 39.3, "65+": 2.1}, "by_race_cases": {"American Indian/Alaska Native": 91, "Asian": 17, "Black/African American": 142, "Hispanic/Latino": 568, "Multiracial": 47, "Native Hawaiian/Other Pacific Islander": 7, "White": 299}}, "Mohave County": {"cases": 13, "fips": "04015", "by_age_cases": {"0-14": 0, "15-19": 1, "20-24": 1, "25-29": 2, "30-34": 2, "35-39": 6, "40-44": 0, "45-54": 1, "55-64": 0, "65+": 0}, "by_age_rates": {"0-14": 0.0, "15-19": 2.2, "20-24": 5.1, "25-29": 7.0, "30-34": 6.6, "35-39": 85.8, "40-44": 0.0, "45-54": 0.9, "55-64": 0.0, "65+": 0.0}, "by_race_cases": {"American Indian/Alaska Native": 0, "Asian": 0, "Black/African American": 0, "Hispanic/Latino": 7, "Multiracial": 1, "Native Hawaiian/Other Pacific Islander": 0, "White": 5}}, "Navajo County": {"cases": 42, "fips": "04017", "by_age_cases": {"0-14": 0, "15-19": 1, "20-24": 9, "25-29": 4, "30-34": 12, "35-39": 7, "40-44": 4, "45-54": 0, "55-64": 4, "65+": 1}, "by_age_rates": {"0-14": 0.0, "15-19": 3.6, "20-24": 44.3, "25-29": 19.5, "30-34": 88.6, "35-39": 34.8, "40-44": 22.6, "45-54": 0.0, "55-64": 20.7, "65+": 2.2}, "by_race_cases": {"American Indian/Alaska Native": 38, "Asian": 0, "Black/African American": 0, "Hispanic/Latino": 4, "Multiracial": 0, "Native Hawaiian/Other Pacific Islander": 0, "White": 0}}, "Pima County": {"cases": 273, "fips": "04019", "by_age_cases": {"0-14": 0, "15-19": 11, "20-24": 27, "25-29": 48, "30-34": 49, "35-39": 48, "40-44": 34, "45-54": 34, "55-64": 16, "65+": 6}, "by_age_rates": {"0-14": 0.0, "15-19": 10.7, "20-24": 52.1, "25-29": 55.1, "30-34": 175.4, "35-39": 219.6, "40-44": 62.8, "45-54": 41.4, "55-64": 30.1, "65+": 5.9}, "by_race_cases": {"American Indian/Alaska Native": 24, "Asian": 0, "Black/African American": 24, "Hispanic/Latino": 142, "Multiracial": 10, "Native Hawaiian/Other Pacific Islander": 2, "White": 71}}, "Pinal County": {"cases": 71, "fips": "04021", "by_age_cases": {"0-14": 0, "15-19": 5, "20-24": 13, "25-29": 9, "30-34": 10, "35-39": 14, "40-44": 12, "45-54": 5, "55-64": 2, "65+": 1}, "by_age_rates": {"0-14": 0.0, "15-19": 16.4, "20-24": 31.0, "25-29": 56.3, "30-34": 56.8, "35-39": 77.4, "40-44": 60.0, "45-54": 3.6, "55-64": 7.8, "65+": 1.2}, "by_race_cases": {"American Indian/Alaska Native": 15, "Asian": 1, "Black/African American": 10, "Hispanic/Latino": 23, "Multiracial": 3, "Native Hawaiian/Other Pacific Islander": 0, "White": 19}}, "Santa Cruz County": {"cases": 5, "fips": "04023", "by_age_cases": {"0-14": 0, "15-19": 0, "20-24": 0, "25-29": 0, "30-34": 1, "35-39": 2, "40-44": 0, "45-54": 0, "55-64": 1, "65+": 1}, "by_age_rates": {"0-14": 0.0, "15-19": 0.0, "20-24": 0.0, "25-29": 0.0, "30-34": 5.4, "35-39": 11.9, "40-44": 0.0, "45-54": 0.0, "55-64": 12.3, "65+": 4.0}, "by_race_cases": {"American Indian/Alaska Native": 0, "Asian": 0, "Black/African American": 0, "Hispanic/Latino": 3, "Multiracial": 0, "Native Hawaiian/Other Pacific Islander": 0, "White": 2}}, "Yavapai County": {"cases": 10, "fips": "04025", "by_age_cases": {"0-14": 0, "15-19": 0, "20-24": 0, "25-29": 1, "30-34": 3, "35-39": 2, "40-44": 2, "45-54": 1, "55-64": 0, "65+": 1}, "by_age_rates": {"0-14": 0.0, "15-19": 0.0, "20-24": 0.0, "25-29": 2.0, "30-34": 60.3, "35-39": 73.5, "40-44": 7.7, "45-54": 0.8, "55-64": 0.0, "65+": 0.2}, "by_race_cases": {"American Indian/Alaska Native": 2, "Asian": 0, "Black/African American": 0, "Hispanic/Latino": 2, "Multiracial": 0, "Native Hawaiian/Other Pacific Islander": 0, "White": 6}}, "Yuma County": {"cases": 58, "fips": "04027", "by_age_cases": {"0-14": 0, "15-19": 2, "20-24": 10, "25-29": 12, "30-34": 6, "35-39": 8, "40-44": 6, "45-54": 9, "55-64": 5, "65+": 0}, "by_age_rates": {"0-14": 0.0, "15-19": 2.4, "20-24": 87.9, "25-29": 131.1, "30-34": 48.4, "35-39": 307.8, "40-44": 135.9, "45-54": 91.1, "55-64": 75.1, "65+": 0.0}, "by_race_cases": {"American Indian/Alaska Native": 4, "Asian": 0, "Black/African American": 9, "Hispanic/Latino": 30, "Multiracial": 0, "Native Hawaiian/Other Pacific Islander": 0, "White": 15}}}, "Unknown Duration or Late Syphilis": {"Apache County": {"cases": 100, "fips": "04001", "by_age_cases": {"0-14": 0, "15-19": 3, "20-24": 7, "25-29": 8, "30-34": 22, "35-39": 24, "40-44": 15, "45-54": 12, "55-64": 7, "65+": 2}, "by_age_rates": {"0-14": 0.0, "15-19": 15.1, "20-24": 110.3, "25-29": 53.2, "30-34": 204.9, "35-39": 165.7, "40-44": 111.6, "45-54": 190.3, "55-64": 24.1, "65+": 5.8}, "by_race_cases": {"American Indian/Alaska Native": 95, "Asian": 0, "Black/African American": 0, "Hispanic/Latino": 5, "Multiracial": 0, "Native Hawaiian/Other Pacific Islander": 0, "White": 0}}, "Cochise County": {"cases": 22, "fips": "04003", "by_age_cases": {"0-14": 0, "15-19": 0, "20-24": 3, "25-29": 4, "30-34": 6, "35-39": 0, "40-44": 6, "45-54": 3, "55-64": 0, "65+": 0}, "by_age_rates": {"0-14": 0.0, "15-19": 0.0, "20-24": 22.7, "25-29": 74.3, "30-34": 329.4, "35-39": 0.0, "40-44": 187.0, "45-54": 46.0, "55-64": 0.0, "65+": 0.0}, "by_race_cases": {"American Indian/Alaska Native": 0, "Asian": 1, "Black/African American": 7, "Hispanic/Latino": 0, "Multiracial": 1, "Native Hawaiian/Other Pacific Islander": 0, "White": 13}}, "Coconino County": {"cases": 94, "fips": "04005", "by_age_cases": {"0-14": 1, "15-19": 0, "20-24": 10, "25-29": 11, "30-34": 13, "35-39": 17, "40-44": 11, "45-54": 21, "55-64": 9, "65+": 1}, "by_age_rates": {"0-14": 1.9, "15-19": 0.0, "20-24": 41.1, "25-29": 61.1, "30-34": 59.8, "35-39": 171.6, "40-44": 78.2, "45-54": 86.6, "55-64": 135.8, "65+": 3.3}, "by_race_cases": {"American Indian/Alaska Native": 79, "Asian": 0, "Black/African American": 0, "Hispanic/Latino": 8, "Multiracial": 2, "Native Hawaiian/Other Pacific Islander": 0, "White": 5}}, "Gila County": {"cases": 0, "fips": "04007", "by_age_cases": {"0-14": 0, "15-19": 0, "20-24": 0, "25-29": 0, "30-34": 0, "35-39": 0, "40-44": 0, "45-54": 0, "55-64": 0, "65+": 0}, "by_age_rates": {"0-14": null, "15-19": null, "20-24": null, "25-29": null, "30-34": null, "35-39": null, "40-44": null, "45-54": null, "55-64": null, "65+": null}, "by_race_cases": {"American Indian/Alaska Native": 0, "Asian": 0, "Black/African American": 0, "Hispanic/Latino": 0, "Multiracial": 0, "Native Hawaiian/Other Pacific Islander": 0, "White": 0}}, "Graham County": {"cases": 14, "fips": "04009", "by_age_cases": {"0-14": 0, "15-19": 0, "20-24": 0, "25-29": 2, "30-34": 6, "35-39": 2, "40-44": 3, "45-54": 1, "55-64": 0, "65+": 0}, "by_age_rates": {"0-14": 0.0, "15-19": 0.0, "20-24": 0.0, "25-29": 37.2, "30-34": 116.8, "35-39": 41.5, "40-44": 67.0, "45-54": 7.7, "55-64": 0.0, "65+": 0.0}, "by_race_cases": {"American Indian/Alaska Native": 0, "Asian": 0, "Black/African American": 0, "Hispanic/Latino": 13, "Multiracial": 0, "Native Hawaiian/Other Pacific Islander": 0, "White": 1}}, "Greenlee County": {"cases": 0, "fips": "04011", "by_age_cases": {"0-14": 0, "15-19": 0, "20-24": 0, "25-29": 0, "30-34": 0, "35-39": 0, "40-44": 0, "45-54": 0, "55-64": 0, "65+": 0}, "by_age_rates": {"0-14": null, "15-19": null, "20-24": null, "25-29": null, "30-34": null, "35-39": null, "40-44": null, "45-54": null, "55-64": null, "65+": null}, "by_race_cases": {"American Indian/Alaska Native": 0, "Asian": 0, "Black/African American": 0, "Hispanic/Latino": 0, "Multiracial": 0, "Native Hawaiian/Other Pacific Islander": 0, "White": 0}}, "La Paz County": {"cases": 0, "fips": "04012", "by_age_cases": {"0-14": 0, "15-19": 0, "20-24": 0, "25-29": 0, "30-34": 0, "35-39": 0, "40-44": 0, "45-54": 0, "55-64": 0, "65+": 0}, "by_age_rates": {"0-14": null, "15-19": null, "20-24": null, "25-29": null, "30-34": null, "35-39": null, "40-44": null, "45-54": null, "55-64": null, "65+": null}, "by_race_cases": {"American Indian/Alaska Native": 0, "Asian": 0, "Black/African American": 0, "Hispanic/Latino": 0, "Multiracial": 0, "Native Hawaiian/Other Pacific Islander": 0, "White": 0}}, "Maricopa County": {"cases": 2327, "fips": "04013", "by_age_cases": {"0-14": 0, "15-19": 72, "20-24": 267, "25-29": 407, "30-34": 495, "35-39": 367, "40-44": 253, "45-54": 298, "55-64": 129, "65+": 39}, "by_age_rates": {"0-14": 0.0, "15-19": 24.7, "20-24": 108.0, "25-29": 155.6, "30-34": 265.4, "35-39": 207.5, "40-44": 150.4, "45-54": 99.3, "55-64": 67.6, "65+": 13.6}, "by_race_cases": {"American Indian/Alaska Native": 274, "Asian": 13, "Black/African American": 336, "Hispanic/Latino": 1123, "Multiracial": 60, "Native Hawaiian/Other Pacific Islander": 4, "White": 517}}, "Mohave County": {"cases": 41, "fips": "04015", "by_age_cases": {"0-14": 0, "15-19": 0, "20-24": 5, "25-29": 7, "30-34": 7, "35-39": 4, "40-44": 7, "45-54": 6, "55-64": 4, "65+": 1}, "by_age_rates": {"0-14": 0.0, "15-19": 0.0, "20-24": 66.4, "25-29": 23.2, "30-34": 165.6, "35-39": 52.8, "40-44": 73.9, "45-54": 50.1, "55-64": 31.4, "65+": 0.2}, "by_race_cases": {"American Indian/Alaska Native": 5, "Asian": 0, "Black/African American": 2, "Hispanic/Latino": 14, "Multiracial": 1, "Native Hawaiian/Other Pacific Islander": 0, "White": 19}}, "Navajo County": {"cases": 0, "fips": "04017", "by_age_cases": {"0-14": 0, "15-19": 0, "20-24": 0, "25-29": 0, "30-34": 0, "35-39": 0, "40-44": 0, "45-54": 0, "55-64": 0, "65+": 0}, "by_age_rates": {"0-14": null, "15-19": null, "20-24": null, "25-29": null, "30-34": null, "35-39": null, "40-44": null, "45-54": null, "55-64": null, "65+": null}, "by_race_cases": {"American Indian/Alaska Native": 0, "Asian": 0, "Black/African American": 0, "Hispanic/Latino": 0, "Multiracial": 0, "Native Hawaiian/Other Pacific Islander": 0, "White": 0}}, "Pima County": {"cases": 442, "fips": "04019", "by_age_cases": {"0-14": 2, "15-19": 10, "20-24": 56, "25-29": 77, "30-34": 90, "35-39": 56, "40-44": 47, "45-54": 49, "55-64": 28, "65+": 27}, "by_age_rates": {"0-14": 0.3, "15-19": 9.5, "20-24": 56.2, "25-29": 233.4, "30-34": 163.3, "35-39": 99.8, "40-44": 79.5, "45-54": 67.7, "55-64": 44.5, "65+": 21.7}, "by_race_cases": {"American Indian/Alaska Native": 35, "Asian": 3, "Black/African American": 38, "Hispanic/Latino": 245, "Multiracial": 15, "Native Hawaiian/Other Pacific Islander": 1, "White": 105}}, "Pinal County": {"cases": 279, "fips": "04021", "by_age_cases": {"0-14": 0, "15-19": 3, "20-24": 25, "25-29": 42, "30-34": 57, "35-39": 49, "40-44": 42, "45-54": 36, "55-64": 22, "65+": 3}, "by_age_rates": {"0-14": 0.0, "15-19": 11.7, "20-24": 75.6, "25-29": 134.7, "30-34": 260.0, "35-39": 186.7, "40-44": 184.5, "45-54": 60.1, "55-64": 52.0, "65+": 18.0}, "by_race_cases": {"American Indian/Alaska Native": 51, "Asian": 2, "Black/African American": 31, "Hispanic/Latino": 139, "Multiracial": 7, "Native Hawaiian/Other Pacific Islander": 0, "White": 49}}, "Santa Cruz County": {"cases": 13, "fips": "04023", "by_age_cases": {"0-14": 0, "15-19": 0, "20-24": 3, "25-29": 3, "30-34": 3, "35-39": 1, "40-44": 1, "45-54": 1, "55-64": 0, "65+": 1}, "by_age_rates": {"0-14": 0.0, "15-19": 0.0, "20-24": 14.9, "25-29": 16.8, "30-34": 16.2, "35-39": 6.0, "40-44": 5.9, "45-54": 3.0, "55-64": 0.0, "65+": 2.4}, "by_race_cases": {"American Indian/Alaska Native": 0, "Asian": 0, "Black/African American": 0, "Hispanic/Latino": 13, "Multiracial": 0, "Native Hawaiian/Other Pacific Islander": 0, "White": 0}}, "Yavapai County": {"cases": 24, "fips": "04025", "by_age_cases": {"0-14": 0, "15-19": 1, "20-24": 1, "25-29": 4, "30-34": 5, "35-39": 5, "40-44": 5, "45-54": 1, "55-64": 0, "65+": 2}, "by_age_rates": {"0-14": 0.0, "15-19": 3.9, "20-24": 4.8, "25-29": 97.6, "30-34": 60.0, "35-39": 86.0, "40-44": 162.5, "45-54": 0.8, "55-64": 0.0, "65+": 34.4}, "by_race_cases": {"American Indian/Alaska Native": 2, "Asian": 1, "Black/African American": 2, "Hispanic/Latino": 8, "Multiracial": 0, "Native Hawaiian/Other Pacific Islander": 0, "White": 11}}, "Yuma County": {"cases": 156, "fips": "04027", "by_age_cases": {"0-14": 0, "15-19": 2, "20-24": 19, "25-29": 37, "30-34": 25, "35-39": 26, "40-44": 14, "45-54": 21, "55-64": 10, "65+": 2}, "by_age_rates": {"0-14": 0.0, "15-19": 2.4, "20-24": 128.9, "25-29": 367.6, "30-34": 309.3, "35-39": 801.4, "40-44": 364.7, "45-54": 269.0, "55-64": 114.3, "65+": 34.2}, "by_race_cases": {"American Indian/Alaska Native": 11, "Asian": 0, "Black/African American": 17, "Hispanic/Latino": 103, "Multiracial": 5, "Native Hawaiian/Other Pacific Islander": 0, "White": 20}}}}};
+
+const STI_SHORT={'Chlamydia':'Chlamydia','Gonorrhea':'Gonorrhea',
+  'Primary and Secondary Syphilis':'P&S Syphilis',
+  'Early Non-Primary, Non-Secondary Syphilis':'Early Syphilis',
+  'Unknown Duration or Late Syphilis':'Late Syphilis'};
+const RACE_SHORT={'American Indian/Alaska Native':'AI/AN','Asian':'Asian',
+  'Black/African American':'Black','Hispanic/Latino':'Hispanic',
+  'Multiracial':'Multiracial','Native Hawaiian/Other Pacific Islander':'NHOPI','White':'White'};
+const RACE_KEYS=['American Indian/Alaska Native','Asian','Black/African American',
+  'Hispanic/Latino','Multiracial','Native Hawaiian/Other Pacific Islander','White'];
+const RACE_COLORS=['#fbbf24','#38bdf8','#a78bfa','#34d399','#818cf8','#f472b6','#6c8fff'];
+const COUNTY_COLORS=['#6c8fff','#34d399','#f87171','#fbbf24','#a78bfa',
+  '#38bdf8','#f472b6','#4ade80','#fb923c','#818cf8','#a3e635','#fb7185','#22d3ee','#c084fc','#2dd4bf'];
+const FIPS_TO_COUNTY={};
+for(const [n,f] of Object.entries(APP_DATA.fips_map)) FIPS_TO_COUNTY[f]=n;
+
+const IND_KEY_MAP={chlamydia:'Chlamydia',gonorrhea:'Gonorrhea',
+  ps_syphilis:'Primary and Secondary Syphilis',
+  early_syph:'Early Non-Primary, Non-Secondary Syphilis',
+  late_syph:'Unknown Duration or Late Syphilis'};
+
+// STATE
+let mapSTI='Chlamydia',mapMetric='cases';
+let chartSTI='Chlamydia',chartMetric='rates';
+let raceMetric='cases';
+let sortCol='chlamydia',sortDir=-1;
+let map=null,geojsonLayer=null,labelGroup=null,azGeoCache=null;
+let barChart=null,raceChart=null;
+let tableData=[];
+
+// COLOR SCALE
+function colorScale(val,min,max){
+  if(max===0||max===min) return '#1e3a5f';
+  const t=Math.max(0,Math.min(1,(val-min)/(max-min)));
+  const s=[[30,58,95],[29,78,216],[37,99,235],[245,158,11],[220,38,38]];
+  const idx=t*(s.length-1),lo=Math.floor(idx),hi=Math.min(Math.ceil(idx),s.length-1),fr=idx-lo;
+  if(lo===hi){const c=s[lo];return `rgb(${c[0]},${c[1]},${c[2]})`;}
+  const c0=s[lo],c1=s[hi];
+  return `rgb(${Math.round(c0[0]+(c1[0]-c0[0])*fr)},${Math.round(c0[1]+(c1[1]-c0[1])*fr)},${Math.round(c0[2]+(c1[2]-c0[2])*fr)})`;
+}
+
+// MAP
+function initMap(azGeo){
+  azGeoCache=azGeo;
+  map=L.map('map',{zoomControl:true,attributionControl:true,scrollWheelZoom:false});
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+    {maxZoom:13,attribution:'&copy; OpenStreetMap'}).addTo(map);
+  labelGroup=L.layerGroup().addTo(map);
+  renderMap();
+}
+
+function getMapVal(county){
+  const d=APP_DATA.county_data[mapSTI][county];
+  if(!d) return 0;
+  if(mapMetric==='cases') return d.cases;
+  const rates=APP_DATA.age_groups.map(a=>d.by_age_rates[a]).filter(v=>v!=null);
+  return rates.length?rates.reduce((a,b)=>a+b,0)/rates.length:0;
+}
+
+function renderMap(){
+  if(!map||!azGeoCache) return;
+  if(geojsonLayer){geojsonLayer.remove();geojsonLayer=null;}
+  labelGroup.clearLayers();
+  const vals=azGeoCache.features.map(f=>getMapVal(f.properties.countyName));
+  const maxVal=Math.max(...vals,1);
+  geojsonLayer=L.geoJSON(azGeoCache,{
+    style:f=>{const v=getMapVal(f.properties.countyName);
+      return{fillColor:colorScale(v,0,maxVal),fillOpacity:.85,color:'#0f1117',weight:1.5};},
+    onEachFeature:(f,layer)=>{const c=f.properties.countyName;
+      layer.on({
+        mouseover:e=>e.target.setStyle({weight:2.5,color:'#6c8fff',fillOpacity:.96}),
+        mouseout:e=>geojsonLayer.resetStyle(e.target),
+        click:e=>showPopup(c,e.latlng)
+      });}
+  }).addTo(map);
+  azGeoCache.features.forEach(f=>{
+    const c=f.properties.countyName,v=getMapVal(c);
+    const label=mapMetric==='cases'?v.toLocaleString():v.toFixed(1);
+    const center=L.geoJSON(f).getBounds().getCenter();
+    L.marker(center,{icon:L.divIcon({className:'',
+      html:`<div style="font-size:8.5px;font-weight:600;color:#e8eaf6;text-align:center;line-height:1.3;pointer-events:none;white-space:nowrap;text-shadow:0 0 4px #0f1117,0 0 4px #0f1117">${c.replace(' County','')}<br><span style="color:#fbbf24;font-size:9.5px;font-weight:700">${label}</span></div>`,
+      iconAnchor:[30,14]})}).addTo(labelGroup);
+  });
+  map.fitBounds(geojsonLayer.getBounds(),{padding:[12,12]});
+  document.getElementById('mapMetricLabel').textContent='Showing: '+mapMetric;
+}
+
+function showPopup(county,latlng){
+  const d=APP_DATA.county_data[mapSTI][county];if(!d)return;
+  const topAge=APP_DATA.age_groups.reduce((b,a)=>(d.by_age_cases[a]||0)>(d.by_age_cases[b]||0)?a:b,APP_DATA.age_groups[0]);
+  const topRace=Object.entries(d.by_race_cases).reduce((b,[r,v])=>v>b[1]?[r,v]:b,['—',0]);
+  L.popup().setLatLng(latlng).setContent(`<div style="min-width:190px">
+    <div class="popup-title">${county}</div>
+    <div class="popup-row"><span class="popup-key">STI</span><span class="popup-val">${STI_SHORT[mapSTI]}</span></div>
+    <div class="popup-row"><span class="popup-key">Total cases</span><span class="popup-val">${d.cases.toLocaleString()}</span></div>
+    <div class="popup-row"><span class="popup-key">Peak age group</span><span class="popup-val">${topAge}</span></div>
+    <div class="popup-row"><span class="popup-key">Top race/ethnicity</span><span class="popup-val">${RACE_SHORT[topRace[0]]||topRace[0]}</span></div>
+    <div class="popup-row"><span class="popup-key">Top race cases</span><span class="popup-val">${topRace[1].toLocaleString()}</span></div>
+  </div>`).openOn(map);
+}
+
+function setMapMetric(metric,btn){
+  mapMetric=metric;
+  document.querySelectorAll('#mapBtnCases,#mapBtnRate').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderMap();
+}
+
+// PILL ROWS
+function buildPillRow(id,getActive,onSelect){
+  const el=document.getElementById(id);
+  el.innerHTML=APP_DATA.indicators.map(sti=>
+    `<span class="mini-pill${getActive()===sti?' active':''}" data-sti="${sti}">${STI_SHORT[sti]}</span>`
+  ).join('');
+  el.querySelectorAll('.mini-pill').forEach(p=>p.addEventListener('click',()=>{
+    el.querySelectorAll('.mini-pill').forEach(x=>x.classList.remove('active'));
+    p.classList.add('active');
+    onSelect(p.dataset.sti);
+  }));
+}
+
+// GLOBAL PILLS → sync map + chart
+document.querySelectorAll('.header-pills .pill').forEach(pill=>{
+  pill.addEventListener('click',()=>{
+    document.querySelectorAll('.header-pills .pill').forEach(p=>p.classList.remove('active'));
+    pill.classList.add('active');
+    mapSTI=chartSTI=pill.dataset.sti;
+    ['mapStiPills','chartStiPills'].forEach(id=>{
+      document.querySelectorAll('#'+id+' .mini-pill').forEach(p=>
+        p.classList.toggle('active',p.dataset.sti===pill.dataset.sti));
+    });
+    renderMap();updateBarChart();buildTable();
+  });
+});
+
+// AGE BAR CHART
+function initBarChart(){
+  const ctx=document.getElementById('barChart').getContext('2d');
+  barChart=new Chart(ctx,{type:'bar',
+    data:{labels:APP_DATA.age_groups,datasets:[]},
+    options:{responsive:true,maintainAspectRatio:true,
+      animation:{duration:450,easing:'easeOutQuart'},
+      plugins:{legend:{display:false},
+        tooltip:{backgroundColor:'#1a1d2e',titleColor:'#e8eaf6',bodyColor:'#9095b8',
+          padding:10,cornerRadius:8,borderColor:'#2e3352',borderWidth:1,
+          callbacks:{label:ctx=>chartMetric==='rates'?` ${ctx.parsed.y.toFixed(1)} per 100k`:` ${ctx.parsed.y.toLocaleString()} cases`}}},
+      scales:{
+        x:{grid:{display:false},ticks:{font:{size:11},color:'#9095b8'}},
+        y:{grid:{color:'rgba(46,51,82,.5)'},ticks:{font:{size:11},color:'#9095b8'},
+           title:{display:true,text:'Rate per 100,000',color:'#9095b8',font:{size:11}},beginAtZero:true}
+      }}});
+}
+
+function updateBarChart(){
+  if(!barChart) return;
+  const cv=document.getElementById('countySelect').value;
+  const stiData=APP_DATA.county_data[chartSTI];
+  let data,color;
+  if(cv==='__all__'){
+    data=APP_DATA.age_groups.map(age=>{
+      if(chartMetric==='cases') return APP_DATA.counties.reduce((s,c)=>s+(stiData[c]?(stiData[c].by_age_cases[age]||0):0),0);
+      const rates=APP_DATA.counties.map(c=>stiData[c]?stiData[c].by_age_rates[age]:null).filter(v=>v!=null);
+      return rates.length?rates.reduce((a,b)=>a+b,0)/rates.length:0;
+    });
+    color='#6c8fff';
+  } else {
+    const d=stiData[cv];if(!d)return;
+    data=APP_DATA.age_groups.map(age=>{
+      const v=chartMetric==='rates'?d.by_age_rates[age]:d.by_age_cases[age];
+      return(v!=null)?v:0;
+    });
+    color=COUNTY_COLORS[APP_DATA.counties.indexOf(cv)%COUNTY_COLORS.length];
+  }
+  barChart.data.datasets=[{data,backgroundColor:color+'bb',borderColor:color,
+    borderWidth:1.5,borderRadius:5,borderSkipped:false}];
+  barChart.options.scales.y.title.text=chartMetric==='rates'?'Rate per 100,000':'Cases';
+  barChart.update();
+}
+
+function setChartMetric(metric,btn){
+  chartMetric=metric;
+  document.querySelectorAll('.chart-card .metric-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  updateBarChart();
+}
+
+// RACE CHART
+function initRaceChart(){
+  const ctx=document.getElementById('raceChart').getContext('2d');
+  raceChart=new Chart(ctx,{type:'bar',
+    data:{labels:RACE_KEYS.map(r=>RACE_SHORT[r]),datasets:[]},
+    options:{indexAxis:'y',responsive:true,maintainAspectRatio:true,
+      animation:{duration:550,easing:'easeOutQuart'},
+      plugins:{legend:{display:false},
+        tooltip:{backgroundColor:'#1a1d2e',titleColor:'#e8eaf6',bodyColor:'#9095b8',
+          padding:10,cornerRadius:8,borderColor:'#2e3352',borderWidth:1,
+          callbacks:{label:ctx=>raceMetric==='cases'?` ${ctx.parsed.x.toLocaleString()} cases`:` ${ctx.parsed.x.toFixed(1)}%`}}},
+      scales:{
+        x:{grid:{color:'rgba(46,51,82,.5)'},ticks:{font:{size:11},color:'#9095b8'},
+           title:{display:true,text:'Cases',color:'#9095b8',font:{size:11}},beginAtZero:true},
+        y:{grid:{display:false},ticks:{font:{size:12},color:'#e8eaf6'}}
+      }}});
+}
+
+function updateRaceChart(){
+  if(!raceChart) return;
+  const cv=document.getElementById('raceCountySelect').value;
+  const sv=document.getElementById('raceSTISelect').value;
+  const stiData=APP_DATA.county_data[sv];
+  const counties=cv==='__all__'?APP_DATA.counties:[cv];
+  const raceAgg={};
+  RACE_KEYS.forEach(r=>raceAgg[r]=0);
+  counties.forEach(c=>{const d=stiData[c];if(!d)return;RACE_KEYS.forEach(r=>{raceAgg[r]+=(d.by_race_cases[r]||0);});});
+  const total=Math.max(RACE_KEYS.reduce((s,r)=>s+raceAgg[r],0),1);
+  const vals=RACE_KEYS.map(r=>raceMetric==='cases'?raceAgg[r]:+(raceAgg[r]/total*100).toFixed(1));
+  const combined=RACE_KEYS.map((r,i)=>({short:RACE_SHORT[r],val:vals[i],color:RACE_COLORS[i]}))
+    .sort((a,b)=>b.val-a.val);
+  raceChart.data.labels=combined.map(x=>x.short);
+  raceChart.data.datasets=[{data:combined.map(x=>x.val),
+    backgroundColor:combined.map(x=>x.color+'cc'),borderColor:combined.map(x=>x.color),
+    borderWidth:1.5,borderRadius:5,borderSkipped:false}];
+  raceChart.options.scales.x.title.text=raceMetric==='cases'?'Cases':'% Share';
+  raceChart.update();
+}
+
+function setRaceMetric(metric,btn){
+  raceMetric=metric;
+  document.querySelectorAll('.race-card .metric-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  updateRaceChart();
+}
+
+// SUMMARY
+function updateSummary(){
+  const cv=document.getElementById('summaryCounty').value;
+  const sv=document.getElementById('summarySTI').value;
+  const stiData=APP_DATA.county_data[sv];
+  const counties=cv==='__all__'?APP_DATA.counties:[cv];
+  let totalCases=0;const ageAgg={},raceAgg={};
+  counties.forEach(c=>{const d=stiData[c];if(!d)return;
+    totalCases+=d.cases;
+    APP_DATA.age_groups.forEach(a=>{ageAgg[a]=(ageAgg[a]||0)+(d.by_age_cases[a]||0);});
+    RACE_KEYS.forEach(r=>{raceAgg[r]=(raceAgg[r]||0)+(d.by_race_cases[r]||0);});
+  });
+  const peakAgeRate=APP_DATA.age_groups.map(age=>{
+    const rates=counties.map(c=>stiData[c]?stiData[c].by_age_rates[age]:null).filter(v=>v!=null&&v>0);
+    return[age,rates.length?rates.reduce((a,b)=>a+b,0)/rates.length:0];
+  }).sort((a,b)=>b[1]-a[1])[0]||['—',0];
+  const peakAgeCases=Object.entries(ageAgg).sort((a,b)=>b[1]-a[1])[0]||['—',0];
+  const topRace=Object.entries(raceAgg).sort((a,b)=>b[1]-a[1])[0]||['—',0];
+  const totalRace=Math.max(RACE_KEYS.reduce((s,r)=>s+(raceAgg[r]||0),0),1);
+  const topRacePct=((topRace[1]/totalRace)*100).toFixed(0);
+  const highCounty=APP_DATA.counties.reduce((b,c)=>{const v=stiData[c]?stiData[c].cases:0;return v>b[1]?[c,v]:b;},['—',0]);
+  const scope=cv==='__all__'?'Statewide':cv.replace(' County','');
+  document.getElementById('summaryGrid').innerHTML=`
+    <div class="scard"><div class="scard-label">Total cases</div>
+      <div class="scard-value"><span class="cnt" data-target="${totalCases}">0</span></div>
+      <div class="scard-sub">${scope} &mdash; ${STI_SHORT[sv]}</div></div>
+    <div class="scard${cv==='__all__'?'':' hl'}"><div class="scard-label">${cv==='__all__'?'Highest county':'Selected county'}</div>
+      <div class="scard-value" style="font-size:16px">${cv==='__all__'?highCounty[0].replace(' County',''):cv.replace(' County','')}</div>
+      <div class="scard-sub">${cv==='__all__'?highCounty[1].toLocaleString()+' cases':totalCases.toLocaleString()+' cases'}</div></div>
+    <div class="scard hl"><div class="scard-label">Peak age group (rate)</div>
+      <div class="scard-value">${peakAgeRate[0]}</div>
+      <div class="scard-sub">${peakAgeRate[1].toFixed(1)} per 100k avg</div>
+      <span class="hl-badge">Highest rate</span></div>
+    <div class="scard"><div class="scard-label">Peak age group (cases)</div>
+      <div class="scard-value">${peakAgeCases[0]}</div>
+      <div class="scard-sub">${peakAgeCases[1].toLocaleString()} cases</div></div>
+    <div class="scard hl"><div class="scard-label">Top race / ethnicity</div>
+      <div class="scard-value" style="font-size:15px">${RACE_SHORT[topRace[0]]||topRace[0]}</div>
+      <div class="scard-sub">${topRacePct}% of cases</div>
+      <span class="hl-badge">Highest share</span></div>
+    <div class="scard"><div class="scard-label">Top race (cases)</div>
+      <div class="scard-value" style="font-size:15px">${RACE_SHORT[topRace[0]]||topRace[0]}</div>
+      <div class="scard-sub">${topRace[1].toLocaleString()} cases</div></div>`;
+  if(window.gsap){
+    document.querySelectorAll('.cnt').forEach(el=>{
+      const target=+el.dataset.target;
+      gsap.fromTo(el,{innerText:0},{innerText:target,duration:.9,ease:'power2.out',
+        snap:{innerText:1},onUpdate(){el.textContent=Math.round(+el.innerText||0).toLocaleString();}});
+    });
+    gsap.fromTo('.scard',{opacity:0,y:10},{opacity:1,y:0,duration:.4,stagger:.05,ease:'power2.out'});
+  }
+}
+
+// TABLE
+function buildTable(){
+  tableData=APP_DATA.counties.map(county=>{
+    const row={county};
+    APP_DATA.indicators.forEach(ind=>{row[ind]=APP_DATA.county_data[ind][county]?APP_DATA.county_data[ind][county].cases:0;});
+    return row;
+  });
+  renderTable();
+}
+
+function sortTable(col){
+  document.querySelectorAll('#tableHead th').forEach(th=>{
+    th.classList.remove('sorted');
+    const si=th.querySelector('.si');if(si)si.textContent='↕';
+  });
+  if(sortCol===col)sortDir*=-1;else{sortCol=col;sortDir=-1;}
+  const th=document.querySelector('#tableHead th[data-col="'+col+'"]');
+  if(th){th.classList.add('sorted');const si=th.querySelector('.si');if(si)si.textContent=sortDir===-1?'↓':'↑';}
+  renderTable();
+}
+
+// Wire up th clicks
+function wireTableSort(){
+  document.querySelectorAll('#tableHead th').forEach(th=>{
+    const col=th.getAttribute('data-col');
+    if(col) th.addEventListener('click',()=>sortTable(col));
+  });
+}
+
+function renderTable(){
+  const getVal=(row,col)=>col==='county'?row.county:(row[IND_KEY_MAP[col]]||0);
+  const sorted=[...tableData].sort((a,b)=>{
+    const va=getVal(a,sortCol),vb=getVal(b,sortCol);
+    return typeof va==='string'?sortDir*va.localeCompare(vb):sortDir*(va-vb);
+  });
+  const maxes={};
+  Object.keys(IND_KEY_MAP).forEach(col=>{maxes[col]=Math.max(...sorted.map(r=>getVal(r,col)),1);});
+  document.getElementById('tableBody').innerHTML=sorted.map(row=>{
+    const cells=Object.keys(IND_KEY_MAP).map(col=>{
+      const v=getVal(row,col);
+      const pct=(v/maxes[col]*100).toFixed(1);
+      return`<td class="bar-wrap"><div class="bar-bg-cell" style="width:${pct}%"></div><span class="bar-val">${v.toLocaleString()}</span></td>`;
+    }).join('');
+    return`<tr><td class="county-name">${row.county.replace(' County','')}</td>${cells}</tr>`;
+  }).join('');
+  if(window.gsap)
+    gsap.fromTo('#tableBody tr',{opacity:0,x:-5},{opacity:1,x:0,duration:.25,stagger:.015,ease:'power1.out'});
+}
+
+// SELECTS
+function buildSelects(){
+  const countyOpts='<option value="__all__">All counties</option>'+
+    APP_DATA.counties.map(c=>`<option value="${c}">${c.replace(' County','')}</option>`).join('');
+  const stiOpts=APP_DATA.indicators.map(s=>`<option value="${s}">${STI_SHORT[s]}</option>`).join('');
+  ['summaryCounty','countySelect','raceCountySelect'].forEach(id=>{document.getElementById(id).innerHTML=countyOpts;});
+  ['summarySTI','raceSTISelect'].forEach(id=>{document.getElementById(id).innerHTML=stiOpts;});
+}
+
+// BOOT
+window.addEventListener('load',()=>{
+  buildSelects();
+  buildPillRow('mapStiPills',()=>mapSTI,v=>{mapSTI=v;renderMap();});
+  buildPillRow('chartStiPills',()=>chartSTI,v=>{chartSTI=v;updateBarChart();});
+  initBarChart();
+  initRaceChart();
+  wireTableSort();
+  updateSummary();
+  updateBarChart();
+  updateRaceChart();
+  buildTable();
+  // Set initial sort indicator
+  const th=document.querySelector('#tableHead th[data-col="chlamydia"]');
+  if(th){th.classList.add('sorted');const si=th.querySelector('.si');if(si)si.textContent='↓';}
+
+  fetch('https://cdn.jsdelivr.net/npm/us-atlas@3/counties-10m.json')
+    .then(r=>r.json())
+    .then(us=>{
+      const allC=topojson.feature(us,us.objects.counties);
+      const azGeo={type:'FeatureCollection',
+        features:allC.features.filter(f=>String(f.id).padStart(5,'0').startsWith('04'))};
+      azGeo.features.forEach(f=>{
+        const fips=String(f.id).padStart(5,'0');
+        f.properties.countyName=FIPS_TO_COUNTY[fips]||('FIPS:'+fips);
+      });
+      initMap(azGeo);
+    })
+    .catch(err=>console.error('Map error:',err));
+});
+</script>
+</body>
+</html>
